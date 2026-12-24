@@ -147,6 +147,7 @@ doesn't have to.
 | GitHub, X, Discord or npm avatar | [`social/avatar.png`](social/avatar.png), safe in a circle |
 | README banner | [`social/readme-banner.png`](social/readme-banner.png), 2172 × 724 |
 | GitHub social preview, link previews | [`social/social-card.png`](social/social-card.png), 1280 × 640 |
+| `jsonbro-labs` organization profile | [`social/org-banner.png`](social/org-banner.png), 1600 × 440, copied into the `.github` repository |
 | X header | [`social/x-header.png`](social/x-header.png), 1500 × 500 |
 | Website favicon | [`favicon.svg`](icon/favicon.svg), [`favicon.ico`](icon/favicon.ico), [`apple-touch-icon.png`](icon/apple-touch-icon.png) |
 | Website header, documents, slides | [`logo/horizontal/`](logo/horizontal) |
@@ -163,7 +164,8 @@ brew install resvg imagemagick
 python3 scripts/build.py
 ```
 
-To change the wording of the wordmark or tagline, outline it again first (macOS only):
+To change any wording, outline it again first (macOS only). `labs.txt` and `org-tagline.txt`
+work the same way, for the organization banner:
 
 ```sh
 swift scripts/outline-text.swift path/to/IBMPlexMono-SemiBold.ttf 600 100 -50 "jsonbro" > source/wordmark.txt

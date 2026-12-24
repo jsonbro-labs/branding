@@ -62,6 +62,7 @@ def outlined(name):
 
 
 WORD, TAG = outlined("wordmark"), outlined("tagline")
+LABS, ORG_TAG = outlined("labs"), outlined("org-tagline")  # jsonbro-labs, the organization
 
 
 def text(line, x, y, size, fill):
@@ -186,6 +187,21 @@ def social():
         png(f"social/{name}.svg", f"social/{name}.png", args[0], args[1])
 
 
+def org_banner():
+    """The jsonbro-labs profile banner. Copied into the .github repository."""
+    w, h, lock_h, tag_size, big = 1600, 440, 112, 42, 300
+    size, left = WORD_SIZE * lock_h, 96
+    top = (h - lock_h * 1.5 - height(ORG_TAG, tag_size)) / 2
+    baseline = top + (lock_h - height(WORD, size)) / 2 - WORD[2] * size / 1000
+    body = (f'<rect width="{w}" height="{h}" fill="{C["ink"]}"/>'
+            + mark(w - big * MW / MH - left, (h - big) / 2, big, SHADOW)
+            + horizontal(left, top, lock_h, C["white"], C["white"])
+            + text(LABS, left + horizontal_width(lock_h) + 0.36 * size, baseline + LABS[2] * size / 1000, size, C["sky"])
+            + text(ORG_TAG, left, top + lock_h * 1.5, tag_size, C["white"]))
+    write("social/org-banner.svg", svg(w, h, body, "JSONBro Labs. Open-source tools for JSON."))
+    png("social/org-banner.svg", "social/org-banner.png", w, h)
+
+
 def tokens():
     write("tokens/colors.css", ":root {\n" + "".join(f"  --jsonbro-{k}: {v}; /* {n} */\n" for k, (v, n) in COLORS.items()) + "}\n")
     write("tokens/colors.json", json.dumps({k: {"value": v, "use": n} for k, (v, n) in COLORS.items()}, indent=2) + "\n")
@@ -245,6 +261,6 @@ if __name__ == "__main__":
     for tool in ("resvg", "magick"):
         if not shutil.which(tool):
             raise SystemExit(f"{tool} is required: brew install {'imagemagick' if tool == 'magick' else tool}")
-    for step in (logos, icons, social, tokens, overview, previews):
+    for step in (logos, icons, social, org_banner, tokens, overview, previews):
         step()
     print("Built the kit in", ROOT)
