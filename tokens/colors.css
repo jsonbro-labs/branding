@@ -1,0 +1,8 @@
+:root {
+  --jsonbro-blue: #1667F2; /* Primary. The mark, the icon tile, links and actions. */
+  --jsonbro-ink: #0A192F; /* Wordmark and text on light. Dark backgrounds. */
+  --jsonbro-sky: #6BA5FF; /* Blue for text and accents on Ink. */
+  --jsonbro-white: #FFFFFF; /* The mark on Blue or Ink. Light backgrounds. */
+  --jsonbro-mist: #F3F6FA; /* Quiet light surface. */
+  --jsonbro-slate: #4A5A70; /* Secondary text on light. */
+}

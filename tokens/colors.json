@@ -1,0 +1,26 @@
+{
+  "blue": {
+    "value": "#1667F2",
+    "use": "Primary. The mark, the icon tile, links and actions."
+  },
+  "ink": {
+    "value": "#0A192F",
+    "use": "Wordmark and text on light. Dark backgrounds."
+  },
+  "sky": {
+    "value": "#6BA5FF",
+    "use": "Blue for text and accents on Ink."
+  },
+  "white": {
+    "value": "#FFFFFF",
+    "use": "The mark on Blue or Ink. Light backgrounds."
+  },
+  "mist": {
+    "value": "#F3F6FA",
+    "use": "Quiet light surface."
+  },
+  "slate": {
+    "value": "#4A5A70",
+    "use": "Secondary text on light."
+  }
+}
